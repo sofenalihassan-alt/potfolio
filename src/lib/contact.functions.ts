@@ -1,3 +1,4 @@
+import { notifyOwner } from "./notify.server";
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -63,5 +64,6 @@ export const submitContactMessage = createServerFn({ method: "POST" })
         error: "Something went wrong sending your message. Please try again or email me directly.",
       };
     }
+    await notifyOwner(data);
     return { ok: true };
   });
