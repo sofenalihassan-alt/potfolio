@@ -70,7 +70,7 @@ The default Node server appends validated submissions to `~/.alivirk/messages.js
 
 For production use a persistent private disk and set CONTACT_DIR to an absolute directory outside the project and public web root. Restrict access, back it up and apply request limits at the host. Temporary disks can lose messages on redeploy.
 
-For serverless hosting or multiple instances, use an independent Supabase project. Run `drizzle/migrations/0000_create_contact_messages.sql` once in a new database and set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the server environment. Restart the server and confirm a test submission appears in contact_messages. Do not supply a service role key. With these variables set the form uses that database exclusively. On Vercel the build automatically selects the Vercel preset. Without both variables the contact form prepares a draft in the visitor’s email app. The visitor must send it. After adding variables, redeploy to enable direct submissions.
+For serverless hosting or multiple instances, use an independent Supabase project. Run `drizzle/migrations/0000_create_contact_messages.sql` once in a new database and set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the server environment. Restart the server and confirm a test submission appears in contact_messages. Do not supply a service role key. With these variables set the form uses that database exclusively. On Vercel the build automatically selects the Vercel preset. Configure both variables before deployment. A failed submission keeps the message available for retry.
 
 ## Content
 

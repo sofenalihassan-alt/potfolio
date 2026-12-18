@@ -46,8 +46,6 @@ export const Route = createFileRoute("/contact")({
   }),
 });
 
-const emailDraft = import.meta.env.VITE_EMAIL_DRAFT === true;
-
 type Status = { state: "idle" } | { state: "success" } | { state: "error"; message: string };
 
 function ContactPage() {
@@ -66,17 +64,6 @@ function ContactPage() {
 
   const onSubmit = async (values: ContactInput) => {
     setStatus({ state: "idle" });
-    if (emailDraft) {
-      const body = values.message + "\n\n" + values.name + "\n" + values.email;
-      window.location.href =
-        "mailto:" +
-        site.email +
-        "?subject=" +
-        encodeURIComponent(values.subject) +
-        "&body=" +
-        encodeURIComponent(body);
-      return;
-    }
     try {
       const res = await submit({ data: values });
       if (res.ok) {
@@ -238,11 +225,7 @@ function ContactPage() {
 
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-muted-foreground">
-                      {emailDraft
-                        ? "Send the draft in your email app. If it doesn't open, email " +
-                          site.email +
-                          " directly."
-                        : "Your details are only used to reply to you."}
+                      Your details are only used to reply to you.
                     </p>
                     <button
                       type="submit"
@@ -255,8 +238,7 @@ function ContactPage() {
                         </>
                       ) : (
                         <>
-                          {emailDraft ? "Open email draft" : "Send message"}{" "}
-                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                          Send message <ArrowUpRight className="size-4" aria-hidden="true" />
                         </>
                       )}
                     </button>
