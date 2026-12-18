@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "Working contact form with validation",
       "Per-page SEO metadata and sitemap",
     ],
-    liveUrl: "https://potfolio-ecru-omega.vercel.app/",
+    liveUrl: "https://alivirk.vercel.app/",
     githubUrl: "https://github.com/sofenalihassan-alt/potfolio",
     isPlaceholder: false,
     preview: "portfolio",
