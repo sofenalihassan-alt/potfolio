@@ -26,6 +26,7 @@ export const Route = createFileRoute("/projects/$slug")({
       meta: [
         { title },
         { name: "description", content: p.summary },
+        ...(p.isPlaceholder ? [{ name: "robots", content: "noindex" }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: p.summary },
         { property: "og:type", content: "article" },
@@ -65,7 +66,7 @@ export const Route = createFileRoute("/projects/$slug")({
 
 function ProjectDetail() {
   const { project: p } = Route.useLoaderData();
-  const others = projects.filter((x) => x.slug !== p.slug).slice(0, 2);
+  const others = projects.filter((x) => !x.isPlaceholder && x.slug !== p.slug).slice(0, 2);
 
   return (
     <>

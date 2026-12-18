@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { navItems, site } from "@/lib/site";
@@ -103,12 +104,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.75 }}
           className="footer-signature mt-16 select-none font-serif italic leading-[1] text-gold/40"
           aria-hidden="true"
         >
           Ali Hassan
-        </div>
+        </motion.div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-hairline pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>

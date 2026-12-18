@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navItems, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -36,6 +36,11 @@ export function Header() {
 
   return (
     <>
+      <motion.div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gold"
+        style={{ scaleX: scrollYProgress }}
+      />
       <motion.header
         className="fixed inset-x-0 top-0 z-50"
         initial={{ y: -100 }}
@@ -45,10 +50,10 @@ export function Header() {
         <div className="container-page pt-4">
           <div
             className={cn(
-              "flex items-center justify-between gap-4 rounded-md px-3 py-2 transition-all duration-500 sm:px-4",
+              "flex items-center justify-between gap-4 rounded-2xl px-3 py-2 transition-all duration-500 sm:px-4",
               scrolled || open
                 ? "glass-lens"
-                : "border-b border-hairline bg-background/55 backdrop-blur-md",
+                : "border border-hairline bg-background/75 backdrop-blur-md",
             )}
           >
             <Wordmark />
@@ -90,6 +95,18 @@ export function Header() {
             </nav>
 
             <div className="flex items-center gap-2">
+              {" "}
+              {!open && pathname !== "/contact" && (
+                <a
+                  href={site.whatsapp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with Ali on WhatsApp"
+                  className="flex size-11 items-center justify-center rounded-full border border-emerald-300/40 bg-[#10382c] text-emerald-300 shadow-lg sm:hidden"
+                >
+                  <MessageCircle size={23} />
+                </a>
+              )}
               <Link
                 to="/contact"
                 className="hidden min-h-10 items-center gap-2 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-soft sm:inline-flex"

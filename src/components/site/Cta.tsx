@@ -8,11 +8,11 @@ import type { NavPath } from "@/lib/site";
 type Variant = "gold" | "glass" | "ghost";
 
 const base =
-  "group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-sm px-6 py-3 font-display text-sm font-medium transition-[background,color,box-shadow,border-color] duration-500";
+  "group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-lg px-6 py-3 font-display text-sm font-medium transition-[background,color,box-shadow,border-color] duration-500";
 
 const variants: Record<Variant, string> = {
-  gold: "bg-primary text-primary-foreground hover:bg-gold-soft",
-  glass: "border-b border-gold/40 text-foreground hover:border-gold hover:bg-glass",
+  gold: "shadow-[var(--shadow-gold)] bg-primary text-primary-foreground hover:bg-gold-soft",
+  glass: "border border-gold/50 text-foreground hover:border-gold hover:bg-glass",
   ghost: "text-foreground hover:text-gold",
 };
 

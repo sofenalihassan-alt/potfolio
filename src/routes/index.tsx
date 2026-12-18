@@ -1,7 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Download,
+  Code2,
+  Search,
+  Monitor,
+  PenTool,
+  BookOpen,
+  PanelsTopLeft,
+  Atom,
+  Wind,
+  Triangle,
+  Layers,
+  FileCode2,
+} from "lucide-react";
+import { useState } from "react";
+import { CountUp } from "@/components/motion/CountUp";
 import { HeroObject } from "@/components/home/HeroObject";
 import { SkillServeMockup } from "@/components/home/SkillServeMockup";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -40,25 +57,14 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const disciplines = [
-  "WordPress",
-  "SEO",
-  "IT Support",
-  "Networking",
-  "Graphic Design",
-  "Web Development",
-  "Troubleshooting",
-  "Digital Marketing",
-];
-
 function Home() {
   return (
     <>
       <Hero />
-      <Marquee />
-      <Intro />
-      <ExpertisePreview />
+      <Results />
       <FeaturedProject />
+      <Services />
+      <ExpertisePreview />
       <JourneyPreview />
       <LearningInterests />
       <ContactInvite />
@@ -67,77 +73,70 @@ function Home() {
 }
 
 function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const yText = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const yVisual = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const d = introDelay();
 
   return (
-    <section ref={ref} className="portrait-stage relative">
-      <motion.div className="portrait-stage-image" style={{ y: yVisual }}>
+    <section className="portrait-stage relative">
+      <motion.div className="portrait-stage-image">
         <HeroObject />
       </motion.div>
       <div className="container-page portrait-stage-inner">
-        <motion.div
-          className="portrait-stage-copy relative z-10"
-          style={{ y: yText, opacity: fade }}
-        >
-          <motion.div
-            className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 border-l border-gold pl-4 text-xs text-muted-foreground"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: d, duration: 0.8 }}
+        <motion.div className="portrait-stage-copy relative z-10">
+          <Link
+            to="/contact"
+            className="availability inline-flex items-center gap-3 text-sm font-medium hover:text-gold"
           >
-            <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
-            ICT Apprentice · FFC Port Qasim
-            <span className="hidden text-hairline sm:inline" aria-hidden="true">
-              /
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full rounded-full bg-emerald-400/50 motion-safe:animate-ping" />
+              <span className="size-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="hidden sm:inline">Freelancer</span>
-            <span className="hidden text-hairline sm:inline" aria-hidden="true">
-              /
-            </span>
-            <span className="hidden sm:inline">Computing student</span>
-          </motion.div>
-
-          <h1 className="mt-8">
+            Available for freelance work
+          </Link>
+          <h1 className="mt-5">
             <span className="hero-name block font-display font-medium">
-              Ali
-              <br />
-              <span className="font-serif font-normal italic text-gold">Hassan.</span>
+              Ali <span className="font-serif font-normal italic text-gold">Hassan.</span>
+            </span>
+            <span className="mt-4 block text-sm text-muted-foreground sm:text-base">
+              ICT Apprentice at FFC Port Qasim · Freelancer
             </span>
             <span className="hero-subtitle mt-6 block max-w-lg font-medium">
-              <SplitText text="Building Digital Experiences." immediate delay={d + 0.35} />{" "}
+              <SplitText text="Building Digital Experiences." immediate delay={d} />
+              <br />
               <SplitText
                 text="Exploring What's Next."
                 immediate
-                delay={d + 0.55}
+                delay={d + 0.1}
                 wordClassName="font-serif italic font-normal tracking-normal text-gold"
               />
             </span>
           </h1>
 
           <motion.p
-            className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base"
+            className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-base"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: d + 0.8, duration: 0.9 }}
+            transition={{ delay: d + 0.12, duration: 0.45 }}
           >
             {site.tagline}
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-wrap items-center gap-3"
+            className="hero-actions mt-7 flex flex-wrap items-center gap-3"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: d + 0.95, duration: 0.9 }}
+            transition={{ delay: d + 0.2, duration: 0.45 }}
           >
             <CtaLink to="/projects">Explore My Work</CtaLink>
             <CtaLink to="/contact" variant="glass">
               Let's Connect
             </CtaLink>
+            <a
+              className="inline-flex items-center gap-2 min-h-11 text-sm text-muted-foreground hover:text-gold sm:ml-2"
+              href={site.cv}
+              download
+            >
+              <Download size={16} aria-hidden="true" /> Download CV
+            </a>
           </motion.div>
         </motion.div>
       </div>
@@ -162,89 +161,79 @@ function Hero() {
   );
 }
 
-function Marquee() {
-  const row = [...disciplines, ...disciplines];
+function Results() {
   return (
-    <div
-      className="discipline-strip relative z-10 overflow-hidden border-y border-hairline py-5"
-      aria-hidden="true"
-    >
-      <div className="animate-marquee flex w-max gap-10">
-        {row.map((d, i) => (
-          <span
-            key={i}
-            className="flex items-center gap-10 font-display text-2xl font-medium whitespace-nowrap text-muted-foreground/70 sm:text-4xl"
+    <section aria-label="DAE academic results" className="border-y border-hairline bg-glass">
+      <div className="container-page grid grid-cols-3 py-8 sm:py-12 lg:grid-cols-4 items-center">
+        <div className="hidden lg:block">
+          <div className="eyebrow text-gold">DAE · CIT</div>
+          <p className="mt-2 text-muted-foreground">GCT Bhakkar</p>
+        </div>
+        {[
+          ["1st", "College rank"],
+          ["4th", "Board rank"],
+          ["94.4%", "DAE marks"],
+        ].map(([v, l]) => (
+          <div
+            key={l}
+            className="text-center border-hairline [&+div]:border-l first-of-type:border-0"
           >
-            {i % 2 === 0 ? (
-              d
-            ) : (
-              <span className="font-serif font-normal italic text-foreground/80">{d}</span>
-            )}
-            <span className="text-gold">✦</span>
-          </span>
+            <CountUp value={v!} className="block font-serif text-4xl text-gold sm:text-6xl" />
+            <p className="mt-1 text-sm text-muted-foreground sm:text-base">{l}</p>
+          </div>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function Intro() {
-  return (
-    <section
-      className="container-page mt-32 grid gap-12 sm:mt-44 lg:grid-cols-12"
-      aria-labelledby="intro-title"
-    >
-      <div className="lg:col-span-4">
-        <Reveal>
-          <p className="eyebrow flex items-center gap-3">
-            <span className="text-gold">01</span>
-            <span className="h-px w-8 bg-gold/50" aria-hidden="true" />
-            Introduction
-          </p>
-        </Reveal>
-      </div>
-      <div className="lg:col-span-8">
-        <h2 id="intro-title" className="editorial-statement leading-[1.18] font-medium">
-          <SplitText text="I work where practical IT meets digital creativity —" />{" "}
-          <SplitText
-            text="keeping systems running by day,"
-            delay={0.1}
-            wordClassName="text-muted-foreground"
-          />{" "}
-          <SplitText
-            text="and building for the web beyond it."
-            delay={0.2}
-            wordClassName="font-serif italic font-normal tracking-normal text-gold"
-          />
-        </h2>
-        <Reveal delay={0.1} className="mt-10 grid gap-8 text-muted-foreground sm:grid-cols-2">
-          <p className="leading-relaxed">
-            I'm an ICT Apprentice at Fauji Fertilizer Company in Port Qasim, where I'm developing
-            hands-on experience with computer systems, networking, IT support and troubleshooting in
-            a professional environment.
-          </p>
-          <p className="leading-relaxed">
-            Alongside that, I freelance in WordPress development, SEO and graphic design, and I'm
-            studying for my Associate Degree in Computing at Virtual University of Pakistan — always
-            learning what comes next.
-          </p>
-        </Reveal>
-        <Reveal delay={0.2} className="mt-10">
-          <Link to="/about" className="group inline-flex items-center gap-3 font-display text-sm">
-            <span className="border-b border-gold/40 pb-1 transition-colors group-hover:border-gold">
-              More about my story
-            </span>
-            <ArrowRight
-              className="size-4 text-gold transition-transform group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </Link>
-        </Reveal>
       </div>
     </section>
   );
 }
-
+const services = [
+  {
+    icon: PanelsTopLeft,
+    title: "WordPress websites",
+    copy: "I build responsive pages, set up themes and plugins, and keep your website up to date.",
+  },
+  {
+    icon: Search,
+    title: "SEO reviews",
+    copy: "I check page titles, content and technical issues, then prioritize fixes that help customers find your site.",
+  },
+  {
+    icon: PenTool,
+    title: "Graphic design",
+    copy: "I design graphics for websites and social posts that match your brand.",
+  },
+];
+function Services() {
+  return (
+    <section className="container-page mt-24 sm:mt-32">
+      <SectionHeading index="02" eyebrow="Services" title="How I can" accent="help." />
+      <div className="mt-10 grid gap-7 md:grid-cols-3">
+        {services.map(({ icon: Icon, title, copy }) => (
+          <Link
+            key={title}
+            to="/contact"
+            className="group border-t border-hairline py-6 transition-colors hover:border-gold"
+          >
+            <div className="flex items-center justify-between">
+              <Icon className="size-7 text-gold" />
+              <ArrowUpRight className="size-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-gold" />
+            </div>
+            <h3 className="mt-5 text-2xl">{title}</h3>
+            <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">{copy}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+const techIcons: Record<string, typeof Code2> = {
+  React: Atom,
+  TypeScript: FileCode2,
+  "Tailwind CSS": Wind,
+  "shadcn/ui": Layers,
+  Vercel: Triangle,
+};
+const skillIcons = [Code2, Search, Monitor, PenTool, BookOpen];
 function ExpertisePreview() {
   const [active, setActive] = useState(0);
   const cat = skillCategories[active] ?? skillCategories[0];
@@ -253,7 +242,7 @@ function ExpertisePreview() {
     <section className="container-page mt-32 sm:mt-44" aria-labelledby="expertise-title">
       <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Expertise"
           title="What I bring"
           accent="to the table."
@@ -274,6 +263,7 @@ function ExpertisePreview() {
         >
           {skillCategories.map((c, i) => {
             const on = i === active;
+            const Icon = skillIcons[i] ?? Code2;
             return (
               <button
                 key={c.id}
@@ -295,7 +285,7 @@ function ExpertisePreview() {
                     on ? "text-gold" : "text-muted-foreground/60",
                   )}
                 >
-                  {c.letter}
+                  <Icon size={23} aria-hidden="true" />
                 </span>
                 <span className="flex-1 font-display text-2xl font-medium tracking-tight sm:text-4xl">
                   {c.title}
@@ -355,12 +345,12 @@ function FeaturedProject() {
   if (!project) return null;
   return (
     <section
-      className="featured-band relative mt-32 border-y border-hairline py-20 sm:mt-44 sm:py-28"
-      aria-labelledby="featured-title"
+      className="featured-band relative border-b border-hairline py-16 sm:py-24"
+      aria-label="Featured project"
     >
       <div className="container-page">
         <SectionHeading
-          index="03"
+          index="01"
           eyebrow="Featured project"
           title="Skill Serve —"
           accent="skilled help, closer to home."
@@ -391,14 +381,18 @@ function FeaturedProject() {
             </Stagger>
             <Reveal delay={0.1}>
               <div className="mt-6 flex flex-wrap gap-2">
-                {project.technologies.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full bg-glass px-3 py-1 text-xs text-muted-foreground"
-                  >
-                    {t}
-                  </span>
-                ))}
+                {project.technologies.map((t) => {
+                  const Icon = techIcons[t] ?? Code2;
+                  return (
+                    <span
+                      key={t}
+                      className="inline-flex items-center gap-2 rounded-full bg-glass px-3 py-1.5 text-sm text-muted-foreground"
+                    >
+                      <Icon size={15} className="text-gold" aria-hidden="true" />
+                      {t}
+                    </span>
+                  );
+                })}
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -420,7 +414,7 @@ function FeaturedProject() {
 
 function JourneyPreview() {
   return (
-    <section className="container-page mt-32 sm:mt-44" aria-labelledby="journey-title">
+    <section className="container-page mt-32 sm:mt-44" aria-label="Journey">
       <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <SectionHeading
           index="04"
@@ -482,7 +476,7 @@ function LearningInterests() {
     { label: "Modern IT infrastructure", stage: "Growing" },
   ];
   return (
-    <section className="container-page mt-32 sm:mt-44" aria-labelledby="learning-title">
+    <section className="container-page mt-32 sm:mt-44" aria-label="Learning interests">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading

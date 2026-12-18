@@ -4,6 +4,7 @@
  */
 export const site = {
   name: "Ali Hassan",
+  cv: "/Ali-Hassan-CV.pdf",
   shortName: "AH",
   role: "ICT Apprentice · Freelancer · Computing Student",
   headline: "Building Digital Experiences. Exploring What's Next.",

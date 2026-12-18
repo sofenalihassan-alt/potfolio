@@ -9,13 +9,14 @@ export function CountUp({ value, className }: { value: string; className?: strin
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduce = useReducedMotion();
-  const match = value.match(/^(\D*)([\d,]+)(.*)$/);
+  const match = value.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
   const target = match ? Number(match[2]!.replace(/,/g, "")) : NaN;
   const [shown, setShown] = useState(value);
 
   useEffect(() => {
     if (!inView || reduce || !match || Number.isNaN(target)) return;
-    const fmt = (n: number) => `${match[1]}${Math.round(n).toLocaleString("en-US")}${match[3]}`;
+    const fmt = (n: number) =>
+      `${match[1]}${n.toLocaleString("en-US", { maximumFractionDigits: value.includes(".") ? 1 : 0 })}${match[3]}`;
     setShown(fmt(0));
     const controls = animate(0, target, {
       type: "spring",

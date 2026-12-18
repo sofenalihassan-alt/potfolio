@@ -1,9 +1,10 @@
+import screenshot from "@/assets/portfolio.jpg";
 import { Code2, Plus } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { SkillServeMockup } from "./SkillServeMockup";
 import { cn } from "@/lib/utils";
 
-/** Visual preview for a project card. Real previews are built in code; placeholders are labelled. */
+/** Visual preview for a project card. Published projects use local screenshots. */
 export function ProjectPreview({
   project,
   className,
@@ -16,20 +17,14 @@ export function ProjectPreview({
   }
   if (project.preview === "portfolio") {
     return (
-      <div
-        className={cn(
-          "glass relative grid aspect-[16/10] place-items-center overflow-hidden rounded-2xl",
-          className,
-        )}
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,oklch(0.79_0.09_85/20%),transparent_55%)]" />
-        <div className="relative text-center">
-          <p className="font-serif text-6xl italic text-gold">AH</p>
-          <p className="eyebrow mt-2 text-[0.6rem]">Midnight Digital Universe</p>
-        </div>
-        <div className="motion-safe-anim absolute size-[70%] rounded-full border border-gold/20 [animation:orbit-a_30s_linear_infinite]" />
-      </div>
+      <img
+        src={screenshot}
+        width="1440"
+        height="900"
+        alt="Ali Hassan portfolio homepage with portrait and freelance availability"
+        loading="lazy"
+        className={cn("w-full rounded-xl border border-hairline", className)}
+      />
     );
   }
   return (

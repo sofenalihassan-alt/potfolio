@@ -32,7 +32,7 @@ export const projects: Project[] = [
     slug: "skill-serve",
     title: "Skill Serve",
     summary:
-      "A bilingual platform concept that connects customers with skilled local service providers — plumbers, electricians, cleaners and more.",
+      "A bilingual platform that connects customers with skilled local service providers — plumbers, electricians, cleaners and more.",
     description: [
       "Finding a trustworthy electrician or plumber nearby still mostly depends on word of mouth. Skill Serve is my answer to that: a single place where people can discover skilled local professionals, compare them, and reach out with confidence.",
       "The experience is designed in both English and Urdu so it works for the people who actually need it — not only for those comfortable with English-first apps. It is built around two journeys: customers looking for help, and providers who want to be found.",
@@ -73,8 +73,8 @@ export const projects: Project[] = [
       "Working contact form with validation",
       "Per-page SEO metadata and sitemap",
     ],
-    liveUrl: null,
-    githubUrl: null,
+    liveUrl: "https://potfolio-ecru-omega.vercel.app/",
+    githubUrl: "https://github.com/sofenalihassan-alt/potfolio",
     isPlaceholder: false,
     preview: "portfolio",
   },

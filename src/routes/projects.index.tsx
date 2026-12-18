@@ -39,10 +39,15 @@ function ProjectsPage() {
   const [filter, setFilter] = useState<string>("All");
   const flagship = projects.find((p) => p.featured);
   if (!flagship) return null;
-  const rest = projects.filter((p) => !p.featured);
+  const rest = projects.filter((p) => !p.featured && !p.isPlaceholder);
   const visible = filter === "All" ? rest : rest.filter((p) => p.category === filter);
   const showFlagship = filter === "All" || filter === flagship.category;
-  const filters = ["All", ...projectCategories];
+  const filters = [
+    "All",
+    ...projectCategories.filter((category) =>
+      projects.some((p) => !p.isPlaceholder && p.category === category),
+    ),
+  ];
 
   return (
     <>
@@ -50,7 +55,7 @@ function ProjectsPage() {
         eyebrow="Projects"
         title="Selected"
         accent="work."
-        intro="My flagship project, Skill Serve, alongside space for the web, SEO, IT and learning work I'm adding over time. Placeholders are clearly marked."
+        intro="Explore Skill Serve and the portfolio you're visiting. Each case study covers what I built and how it works."
       />
 
       <section className="container-page" aria-label="Project list">
@@ -136,10 +141,7 @@ function ProjectsPage() {
           )}
         </AnimatePresence>
 
-        <motion.ul
-          layout
-          className="project-archive mt-12 grid gap-x-14 gap-y-12 md:grid-cols-[1.2fr_1fr]"
-        >
+        <motion.ul layout className="project-archive mt-12 grid gap-x-14 gap-y-12 md:grid-cols-1">
           <AnimatePresence mode="popLayout">
             {visible.map((p) => (
               <motion.li
@@ -188,7 +190,7 @@ function ProjectCard({ project: p }: { project: Project }) {
     <Link
       to="/projects/$slug"
       params={{ slug: p.slug }}
-      className="group flex h-full flex-col border-t border-hairline pt-5 transition-colors duration-500 hover:border-gold"
+      className="group grid md:grid-cols-2 items-center gap-8 border-t border-hairline pt-5 transition-colors duration-500 hover:border-gold"
     >
       <div className="overflow-hidden rounded-sm">
         <div className="transition-transform duration-700 group-hover:scale-[1.03]">
